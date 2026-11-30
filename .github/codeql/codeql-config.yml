@@ -1,0 +1,9 @@
+name: "CodeQL config for servo-wasm"
+paths-ignore:
+  - tests/wpt/**
+  - tests/**
+  - python/**
+  - components/default-resources/**
+  - "**/node_modules/**"
+  - "**/third_party/**"
+  - "**/vendor/**"
