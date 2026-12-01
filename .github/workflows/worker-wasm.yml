@@ -51,10 +51,13 @@ jobs:
           node-version: '22'
 
       - name: Install taplo for build formatting
-        uses: baptiste0928/cargo-install@v3
-        with:
-          crate: taplo-cli
-          locked: true
+        run: |
+          curl -fsSL --retry 3 -o /tmp/taplo.gz \
+            https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz
+          gzip -d /tmp/taplo.gz
+          sudo mv /tmp/taplo /usr/local/bin/taplo
+          sudo chmod +x /usr/local/bin/taplo
+          taplo --version
 
       - name: Change Mirror Priorities
         uses: ./.github/actions/apt-mirrors
