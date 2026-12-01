@@ -58,10 +58,13 @@ jobs:
         uses: ./.github/actions/setup-python
       - name: Install taplo
         if: ${{ runner.environment != 'self-hosted' }}
-        uses: baptiste0928/cargo-install@v3
-        with:
-          crate: taplo-cli
-          locked: true
+        run: |
+          curl -fsSL --retry 3 -o /tmp/taplo.gz \
+            https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz
+          gzip -d /tmp/taplo.gz
+          sudo mv /tmp/taplo /usr/local/bin/taplo
+          sudo chmod +x /usr/local/bin/taplo
+          taplo --version
       - name: Install cargo-deny
         if: ${{ runner.environment != 'self-hosted' }}
         uses: baptiste0928/cargo-install@v3
