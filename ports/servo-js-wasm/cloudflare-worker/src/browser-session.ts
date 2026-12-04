@@ -1302,11 +1302,12 @@ export class ServoBrowserSession extends DurableObject<ServoWorkerEnv> {
   }
 
   /**
-   * Run HTTP requests inside the current Servo browsing context, preserving
-   * Servo's cookie jar, origin, redirect behavior, and CORS enforcement.
+   * Run bounded public HTTP requests through the Worker MESH transport.
+   * This is intentionally independent of the page origin so JSON APIs that
+   * do not serve HTML documents, and APIs without CORS headers, remain usable.
    */
   async requestHttp(input: HttpRequest): Promise<ServoHttpResponse> {
-    return this.operate((runtime) => requestPageHttp(runtime, input));
+    return this.serial(async () => requestPageHttp(this.env.MESH, input));
   }
 
   async search(query: string, limit: number, provider: SearchProvider) {
