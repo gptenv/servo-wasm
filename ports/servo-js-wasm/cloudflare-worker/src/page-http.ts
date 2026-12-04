@@ -1,4 +1,3 @@
-import { z } from 'zod';
 import { httpRequestSchema, MAX_HTTP_REQUEST_BYTES, type HttpRequest, type ServoHttpResponse } from './http-contract';
 import { assertPublicHttpUrl } from './security';
 
