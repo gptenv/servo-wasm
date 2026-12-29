@@ -7,6 +7,10 @@ on:
     paths:
       - 'support/android/apk/**'
 
+concurrency:
+  group: lint-ktfmt-${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main-push' || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
 jobs:
   ktfmt-check:
     runs-on: ubuntu-22.04

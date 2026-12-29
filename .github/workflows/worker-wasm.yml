@@ -32,8 +32,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: worker-wasm-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: worker-wasm-${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main-push' || github.event_name == 'pull_request' && format('pr-{0}', github.ref) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'pull_request' }}
 
 jobs:
   production-artifact:
