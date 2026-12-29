@@ -63,6 +63,21 @@ ignore = [
     "RUSTSEC-2026-0594",
     # chrono is unmaintained. Informational; migration planned to alternatives like jiff.
     "RUSTSEC-2026-0543",
+    # p521 can potentially leak private keys used with digest/prehash signing APIs.
+    # Waiting for dependency update; not using affected prehash signing paths.
+    "RUSTSEC-2026-0662",
+    # Deserializing RawValue from Map skips JSON validation in serde_json.
+    # Fixed in 1.0.157; waiting for tree-wide update.
+    "RUSTSEC-2026-0649",
+    # Parsing Value from untrusted input can overflow stack in serde_json.
+    # Fixed in 1.0.157; waiting for tree-wide update.
+    "RUSTSEC-2026-0650",
+    # Deserialization of bool in a map key can produce non-UTF-8 error message.
+    # Fixed in 1.0.156; waiting for tree-wide update.
+    "RUSTSEC-2026-0659",
+    # A message with an unknown header field can cut a program off from D-Bus in zbus.
+    # Fixed in 5.19.1 / 6.9.0; waiting for atspi/zbus dependency update.
+    "RUSTSEC-2026-0724",
 ]
 
 # This section is considered when running `cargo deny check licenses`
