@@ -4,6 +4,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: book-export-${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main-push' || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
 jobs:
   upstream:
     # Run job only on servo/servo
